@@ -1,0 +1,30 @@
+body {
+  color: #111827;
+  font-family: "Noto Serif", "Noto Serif Devanagari", serif;
+  margin: 24px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  page-break-after: avoid;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td,
+th {
+  border: 1px solid #d1d5db;
+  padding: 8px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #9ca3af;
+}

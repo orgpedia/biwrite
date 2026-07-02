@@ -1,0 +1,365 @@
+# BiWrite -- Bilingual Document Authoring Browser Extension
+
+## Vision
+
+BiWrite is a browser extension that enables users to write documents
+simultaneously in two languages. It is intended for users who are
+comfortable composing in one language (for example, English) but need to
+produce high-quality documents in another language (for example,
+Marathi).
+
+Unlike a conventional translation tool, BiWrite maintains **two
+synchronized versions** of the same document. Either language may be
+edited, and changes are propagated to the other language using an LLM.
+
+------------------------------------------------------------------------
+
+# Goals
+
+-   Bidirectional editing
+-   High-quality translation
+-   Rich text editing
+-   Preserve formatting
+-   Block-level synchronization
+-   Translation memory
+-   PDF export
+
+------------------------------------------------------------------------
+
+# User Interface
+
+The extension opens a dedicated editor page.
+
+Initial layout:
+
+-   Left pane: Source language
+-   Right pane: Target language
+
+Toolbar:
+
+-   New
+-   Open
+-   Save
+-   Save to Folder
+-   Export PDF
+-   Sync Current Block
+-   Sync All
+-   Settings
+
+View modes:
+
+-   Split View
+-   Source Only
+-   Target Only
+-   Print Preview
+
+------------------------------------------------------------------------
+
+# Editing Experience
+
+The editor should behave like Google Docs or Microsoft Word.
+
+Supported formatting:
+
+-   Headings
+-   Bold
+-   Italic
+-   Underline
+-   Bullet lists
+-   Numbered lists
+-   Tables
+-   Links
+-   Horizontal rules
+
+Input support:
+
+-   Native-script typing must work normally.
+-   Optional phonetic input should be available for non-English
+    languages so users may type using Latin characters and receive
+    suggestions or inserted text in the target script.
+-   This behavior should be configurable per editor pane and per
+    language.
+
+Markdown should not be exposed in the default editing experience.
+
+Markdown is used only as the internal representation.
+
+Advanced editing option:
+
+-   Default editing must remain rich text.
+-   Advanced users should have an optional Markdown editing mode.
+-   Markdown mode should allow direct editing of the canonical document
+    representation.
+-   Switching between rich text and Markdown must preserve formatting,
+    block structure, and synchronization metadata.
+
+Pipeline:
+
+Rich Text → Markdown → Gemini → Markdown → Rich Text
+
+------------------------------------------------------------------------
+
+# Internal Representation
+
+Every document is stored as Markdown.
+
+Each paragraph/list/table/heading is stored as an independent block.
+
+Example block:
+
+``` json
+{
+  "id": "b42",
+  "markdown": "...",
+  "translatedMarkdown": "...",
+  "lastEdited": "en",
+  "hash": "...",
+  "timestamp": 0
+}
+```
+
+Only modified blocks are synchronized.
+
+------------------------------------------------------------------------
+
+# Synchronization
+
+Editing either language updates the opposite language.
+
+Sync modes:
+
+-   Manual
+-   Auto after idle
+-   Auto on paragraph exit
+
+MVP synchronization flow:
+
+-   Translation is user-initiated.
+-   A user edits one language pane and explicitly invokes translation
+    using `Sync Current Block` or `Sync All`.
+-   The opposite language is updated only after the user requests
+    synchronization.
+
+Conflicts should be detected if both language versions were edited
+before synchronization.
+
+------------------------------------------------------------------------
+
+# Translation Policy
+
+Translation must not rely entirely on AI inference.
+
+Instead, the user defines a Translation Policy.
+
+Each content category has one of three actions:
+
+-   Translate
+-   Transliterate
+-   Preserve
+
+Example policy:
+
+## Translate
+
+-   Body text
+-   Headings
+-   Government departments
+-   Legal terminology
+
+## Transliterate
+
+-   Person names
+-   Organization names
+-   Place names
+-   Addresses
+
+## Preserve
+
+-   URLs
+-   Email addresses
+-   File names
+-   Numbers
+-   IDs
+-   Reference numbers
+-   Product names
+
+The translation prompt must follow this policy exactly.
+
+------------------------------------------------------------------------
+
+# Glossaries
+
+Support three independent dictionaries.
+
+## Translation Glossary
+
+Official terminology.
+
+Example:
+
+Finance Department → वित्त विभाग
+
+## Transliteration Dictionary
+
+Mukund → मुकुंद
+
+## Preservation Dictionary
+
+GSTIN
+
+ISO 9001
+
+report.pdf
+
+------------------------------------------------------------------------
+
+# Gemini Integration
+
+User supplies:
+
+-   Gemini API Key
+-   Model
+-   Source language
+-   Target language
+
+Store the API key in browser local secure storage.
+
+------------------------------------------------------------------------
+
+# Document Persistence
+
+BiWrite should support both project persistence and export workflows.
+
+Project save and open:
+
+-   `Save` stores the native BiWrite project format with both language
+    versions, block metadata, synchronization state, and settings needed
+    to resume editing.
+-   `Open` restores a previously saved BiWrite project.
+
+Export workflows:
+
+-   `Save to Folder` writes user-readable Markdown exports to a selected
+    local folder.
+-   `Export PDF` creates print-ready PDF output for sharing and
+    printing.
+
+------------------------------------------------------------------------
+
+# Local File Saving
+
+Users should be able to choose a local output folder where BiWrite saves
+the generated Markdown files.
+
+Requirements:
+
+-   Prompt the user to choose a folder for document output.
+-   Save separate Markdown files for the source language and target
+    language.
+-   Where supported by the browser, remember the selected folder
+    permission for future saves.
+-   Allow manual re-selection of the folder from Settings.
+-   File naming should make both language versions unambiguous.
+
+------------------------------------------------------------------------
+
+# Input Method Support
+
+BiWrite should support non-English typing in two ways:
+
+-   Direct typing in the native script.
+-   Optional phonetic transliteration input, similar in behavior to
+    tools such as Google Input Tools.
+
+Implementation note:
+
+-   This may be implemented using browser or operating-system input
+    methods, a transliteration library, or a custom service-backed
+    transliteration engine.
+-   The product should not depend on Google Input Tools specifically.
+-   The input-assist layer is separate from document translation and
+    synchronization.
+
+------------------------------------------------------------------------
+
+# Prompt Requirements
+
+The prompt should instruct the model to:
+
+-   Preserve Markdown exactly.
+-   Follow the Translation Policy.
+-   Use the Translation Glossary.
+-   Transliterate items marked for transliteration.
+-   Preserve items marked for preservation.
+-   Return Markdown only.
+-   Never add explanations.
+
+------------------------------------------------------------------------
+
+# Translation Memory
+
+Maintain a local cache keyed by block hash.
+
+If an identical block already exists, reuse the cached translation
+instead of calling Gemini.
+
+------------------------------------------------------------------------
+
+# Export
+
+Support:
+
+-   PDF
+-   Markdown
+-   Native project format
+
+PDF export requirements:
+
+-   Export should be print-ready.
+-   Initial version must support easy printing of the finalized
+    document.
+-   Users must be able to generate a PDF for the source language and a
+    PDF for the target language.
+-   Layout options may include source-only, target-only, and bilingual
+    side-by-side formats.
+
+The project format should preserve both language versions and
+synchronization metadata.
+
+------------------------------------------------------------------------
+
+# Future Enhancements
+
+-   Version history
+-   Track changes
+-   Multiple AI providers
+-   Collaboration
+-   Quality checking
+-   Terminology consistency validation
+-   Commenting and review mode
+
+------------------------------------------------------------------------
+
+# Recommended Technology
+
+Editor: - Tiptap
+
+Document format: - Markdown
+
+PDF: - HTML → PDF
+
+Storage: - Browser local storage for drafts - Optional cloud
+synchronization later
+
+AI: - Gemini API
+
+------------------------------------------------------------------------
+
+# Design Principles
+
+1.  Rich text editing for users.
+2.  Markdown as the canonical internal format.
+3.  Synchronize at block level.
+4.  Translation behavior is governed by an explicit Translation Policy
+    rather than AI inference.
+5.  Preserve formatting and document structure at all times.

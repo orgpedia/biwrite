@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "BiWrite",
+  "version": "0.1.0",
+  "description": "Bilingual document authoring extension.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "action": {
+    "default_title": "BiWrite"
+  },
+  "options_page": "settings.html",
+  "background": {
+    "service_worker": "app/background.js",
+    "type": "module"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "styles/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

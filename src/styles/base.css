@@ -1,0 +1,45 @@
+:root {
+  --bg: #f4f2eb;
+  --panel: #fffdf7;
+  --panel-strong: #f7f0dc;
+  --text: #1e1d19;
+  --muted: #726c5d;
+  --line: #d6ccb8;
+  --accent: #0f766e;
+  --accent-strong: #115e59;
+  --danger: #b42318;
+  --shadow: 0 18px 40px rgba(31, 41, 55, 0.08);
+  --radius: 16px;
+  --font-ui: "Segoe UI", "Noto Sans", sans-serif;
+  --font-doc: "Noto Serif", "Noto Serif Devanagari", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.14), transparent 32%),
+    radial-gradient(circle at top right, rgba(180, 35, 24, 0.08), transparent 24%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}

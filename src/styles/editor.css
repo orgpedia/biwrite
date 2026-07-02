@@ -1,0 +1,260 @@
+.app-shell,
+.settings-page {
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.app-shell {
+  display: grid;
+  gap: 16px;
+}
+
+.toolbar,
+.subtoolbar,
+.status-bar,
+.panel,
+.settings-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.toolbar,
+.subtoolbar,
+.status-bar {
+  padding: 12px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toolbar-group,
+.subtoolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toolbar button,
+.subtoolbar button,
+.toolbar select {
+  border: 1px solid var(--line);
+  background: var(--panel-strong);
+  border-radius: 999px;
+  padding: 8px 12px;
+}
+
+.toolbar button[data-variant="primary"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.workspace {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.workspace.source-only {
+  grid-template-columns: 1fr;
+}
+
+.workspace.target-only {
+  grid-template-columns: 1fr;
+}
+
+.workspace.target-only .pane[data-side="source"],
+.workspace.source-only .pane[data-side="target"] {
+  display: none;
+}
+
+.pane {
+  min-height: 62vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+}
+
+.pane-header {
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 16px;
+}
+
+.pane-header h2 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.pane-meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.editor-surface,
+.markdown-surface {
+  min-height: 0;
+  overflow: auto;
+  padding: 20px;
+}
+
+.editor-root,
+.markdown-input {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-family: var(--font-doc);
+  line-height: 1.65;
+  min-height: 52vh;
+  outline: none;
+  padding: 24px;
+}
+
+.editor-root:focus {
+  border-color: var(--accent);
+}
+
+.editor-root [data-block-id] {
+  margin: 0 0 1rem;
+}
+
+.editor-root [data-block-id].active-block {
+  outline: 2px solid rgba(15, 118, 110, 0.18);
+  outline-offset: 4px;
+}
+
+.editor-root hr {
+  border: 0;
+  border-top: 2px solid var(--line);
+}
+
+.editor-root table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.editor-root td,
+.editor-root th {
+  border: 1px solid var(--line);
+  padding: 8px;
+}
+
+.markdown-input {
+  resize: vertical;
+  width: 100%;
+}
+
+.mode-actions,
+.settings-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.status-bar {
+  color: var(--muted);
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.status-line {
+  color: var(--muted);
+  margin: 12px 0 0;
+  min-height: 1.5rem;
+}
+
+.notifications {
+  bottom: 20px;
+  display: grid;
+  gap: 8px;
+  position: fixed;
+  right: 20px;
+  width: min(360px, calc(100vw - 40px));
+  z-index: 20;
+}
+
+.notification {
+  background: #111827;
+  border-radius: 12px;
+  color: white;
+  padding: 12px 14px;
+}
+
+.notification[data-tone="error"] {
+  background: var(--danger);
+}
+
+.dialog-backdrop {
+  align-items: center;
+  background: rgba(17, 24, 39, 0.45);
+  display: none;
+  inset: 0;
+  justify-content: center;
+  padding: 24px;
+  position: fixed;
+  z-index: 25;
+}
+
+.dialog-backdrop.open {
+  display: flex;
+}
+
+.dialog {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-width: 520px;
+  padding: 20px;
+  width: 100%;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.settings-page {
+  display: flex;
+  justify-content: center;
+}
+
+.settings-panel {
+  max-width: 880px;
+  padding: 24px;
+  width: 100%;
+}
+
+.settings-form {
+  display: grid;
+  gap: 14px;
+}
+
+.settings-form label {
+  display: grid;
+  gap: 6px;
+}
+
+.settings-form input,
+.settings-form textarea {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+@media (max-width: 960px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}

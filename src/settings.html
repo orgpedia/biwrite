@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BiWrite Settings</title>
+    <link rel="stylesheet" href="./styles/base.css">
+    <link rel="stylesheet" href="./styles/editor.css">
+  </head>
+  <body>
+    <main class="settings-page">
+      <section class="panel settings-panel">
+        <h1>BiWrite Settings</h1>
+        <form id="settings-form" class="settings-form">
+          <label>
+            Gemini API Key
+            <input id="api-key" name="apiKey" type="password" autocomplete="off">
+          </label>
+          <label>
+            Gemini Model
+            <input id="model" name="model" type="text" value="gemini-2.5-flash">
+          </label>
+          <label>
+            Source Language
+            <input id="source-language" name="sourceLanguage" type="text" value="en">
+          </label>
+          <label>
+            Target Language
+            <input id="target-language" name="targetLanguage" type="text" value="mr">
+          </label>
+          <label>
+            Translate Categories
+            <textarea id="translate-categories" name="translateCategories" rows="4"></textarea>
+          </label>
+          <label>
+            Transliterate Categories
+            <textarea id="transliterate-categories" name="transliterateCategories" rows="4"></textarea>
+          </label>
+          <label>
+            Preserve Categories
+            <textarea id="preserve-categories" name="preserveCategories" rows="4"></textarea>
+          </label>
+          <label>
+            Translation Glossary
+            <textarea id="translation-glossary" name="translationGlossary" rows="6" placeholder="Finance Department => वित्त विभाग"></textarea>
+          </label>
+          <label>
+            Transliteration Dictionary
+            <textarea id="transliteration-glossary" name="transliterationGlossary" rows="6" placeholder="Mukund => मुकुंद"></textarea>
+          </label>
+          <label>
+            Preservation Dictionary
+            <textarea id="preservation-glossary" name="preservationGlossary" rows="6" placeholder="GSTIN"></textarea>
+          </label>
+          <div class="settings-actions">
+            <button type="submit">Save Settings</button>
+          </div>
+        </form>
+        <p id="settings-status" class="status-line"></p>
+      </section>
+    </main>
+    <script type="module" src="./settings/settings-page.js"></script>
+  </body>
+</html>
